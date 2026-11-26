@@ -183,3 +183,13 @@ section:not(.hero):not(.dark):not(.final-cta):nth-of-type(even)::before{
 
 /* long article bodies must never wait on a scroll-reveal threshold */
 .art .prose.rv,.art .prose.rv.in,.art .prose{opacity:1!important;transform:none!important;filter:none!important}
+
+/* blog view + like counters (hidden until the counter responds) */
+.bstats{display:flex;align-items:center;gap:18px;margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(20,24,33,.12);font-size:.85rem;color:#4a4f5c}
+.bstats [hidden]{display:none!important}
+.bstats .bs-v,.bstats .bs-l{display:inline-flex;align-items:center;gap:7px;font:inherit;color:inherit}
+.bstats .bs-l{background:none;border:0;padding:4px 6px;margin:-4px -6px;cursor:pointer;border-radius:8px;margin-left:auto}
+.bstats .bs-l svg{fill:none;color:#e0483c}
+.bstats .bs-l.on svg{fill:#e0483c}
+.bstats .bs-l:hover{background:rgba(224,72,60,.08)}
+.bstats b{font-weight:500}
