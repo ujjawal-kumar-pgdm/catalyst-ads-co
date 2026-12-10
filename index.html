@@ -617,11 +617,11 @@
           var lines = [heading];
           Object.keys(labels).forEach(function(k){ var v = (d.get(k) || '').toString().trim(); if (v) lines.push(labels[k] + ': ' + v); });
           var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-          say('Request sent to our inbox. WhatsApp is opening too, press send there so we can reply faster.', true);
+          say('Sending your request...', true);
           var w = window.open(url, '_blank', 'noopener');
           var payload = {}; d.forEach(function(v,k){ if (k !== 'company_website') payload[k] = v; });
           payload._subject = heading;
-          fetch('https://formspree.io/f/mzeednwp', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload), keepalive:true}).catch(function(){});
+          fetch('https://formspree.io/f/mzeednwp', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload), keepalive:true}).then(function(r){ if (r.ok) say('Request received. We will reply soon. If WhatsApp opened, press send there for a faster reply.', true); else say('Could not send by email. Please press send in WhatsApp, or message us on +91 97989 48007.', false); }).catch(function(){ say('Could not send by email. Please press send in WhatsApp, or message us on +91 97989 48007.', false); });
           if (!w) { window.location.href = url; }
           form.reset();
         });
