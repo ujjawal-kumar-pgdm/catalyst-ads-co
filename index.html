@@ -336,6 +336,20 @@ src="https://www.facebook.com/tr?id=2005080250449017&ev=PageView&noscript=1"
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KPV45SJH');</script>
 <!-- End Google Tag Manager -->
+<style id="showreel-css">
+.showreel{background:var(--bg);padding:84px 0 28px}
+.showreel .section-head h2 em{font-style:italic;color:var(--accent)}
+.sr-frame{position:relative;margin:0 auto;max-width:1040px;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#141821;box-shadow:0 34px 80px rgba(17,24,39,.22),0 0 0 1px rgba(17,24,39,.06);isolation:isolate}
+.sr-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sr-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.sr-toggle{position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(20,24,33,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;display:grid;place-items:center;transition:transform .2s ease,background .2s ease}
+.sr-toggle:hover{transform:scale(1.06);background:rgba(242,98,42,.9)}
+.sr-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sr-toggle .ic{width:14px;height:16px;border-left:4px solid #fff;border-right:4px solid #fff;box-sizing:border-box}
+.sr-toggle[aria-pressed="true"] .ic{width:0;height:0;border:0;border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.sr-cta{text-align:center;margin-top:34px}
+@media(max-width:760px){.showreel{padding:60px 0 16px}.sr-frame{border-radius:18px}.sr-toggle{width:40px;height:40px;right:12px;bottom:12px}}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -409,6 +423,17 @@ src="https://www.facebook.com/tr?id=2005080250449017&ev=PageView&noscript=1"
         </div>
       </div>
     </div>
+
+    <section class="showreel" id="showreel" aria-labelledby="showreel-h">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Catalyst Ads Co.</span><h2 id="showreel-h">Digital marketing, built around <em>leads.</em></h2><p>Meta Ads, Google Ads, SEO and funnels, all run around one number: your cost per lead.</p></div>
+        <figure class="sr-frame">
+          <video id="srVideo" autoplay muted loop playsinline preload="metadata" poster="/assets/showreel-poster.jpg" width="1280" height="720" aria-label="Catalyst Ads Co. digital marketing agency, boosting growth with digital strategies"><source src="/assets/showreel.webm" type="video/webm"><source src="/assets/showreel.mp4" type="video/mp4"></video>
+          <button type="button" class="sr-toggle" id="srToggle" aria-label="Pause video" aria-pressed="false"><span class="ic" aria-hidden="true"></span></button>
+        </figure>
+        <div class="sr-cta"><a href="#contact" class="btn btn-primary">Get a Free Audit &rarr;</a></div>
+      </div>
+    </section>
 
     <section class="light">
       <div class="wrap">
@@ -687,5 +712,16 @@ src="https://www.facebook.com/tr?id=2005080250449017&ev=PageView&noscript=1"
   <script>(function(){var h=document.getElementById("siteHeader");if(!h)return;function f(){h.classList.toggle("scrolled",window.scrollY>40)}f();window.addEventListener("scroll",f,{passive:true})})();</script>
   
 <script>(function(){if(!("IntersectionObserver"in window))return;var io=new IntersectionObserver(function(en){en.forEach(function(x){x.target.classList.toggle("offscreen",!x.isIntersecting)})},{rootMargin:"120px 0px"});[].forEach.call(document.querySelectorAll("main>section,.marquee,section.hero"),function(e){io.observe(e)})})();</script>
+<script>
+(function(){var v=document.getElementById('srVideo'),b=document.getElementById('srToggle');if(!v||!b)return;
+var userPaused=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sync(){var p=v.paused;b.setAttribute('aria-pressed',p?'true':'false');b.setAttribute('aria-label',p?'Play video':'Pause video')}
+function play(){var r=v.play();if(r&&r.catch)r.catch(function(){})}
+b.addEventListener('click',function(){if(v.paused){userPaused=false;play()}else{userPaused=true;v.pause()}sync()});
+v.addEventListener('play',sync);v.addEventListener('pause',sync);
+if(reduce){v.removeAttribute('autoplay');v.pause();sync()}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){if(!userPaused&&!reduce)play()}else v.pause()})},{threshold:.25}).observe(v)}
+sync()})();
+</script>
 </body>
 </html>
