@@ -1,0 +1,33 @@
+/* Layout consistency pass (20 Dec 2026): even section rhythm, equal-height cards, aligned grids.
+   Loaded after polish.css on every page. Remove this one file to undo. */
+
+/* 1. One vertical rhythm for every section (was 60-96px mixed, doubled up between same-colour sections) */
+main > section:not([class*="hero"]),
+main > section:not([class*="hero"]) > .wrap:only-child{scroll-margin-top:96px}
+main > section:not([class*="hero"]):not(.showreel){padding-top:clamp(44px,5vw,64px)!important;padding-bottom:clamp(44px,5vw,64px)!important}
+.showreel{padding-top:clamp(44px,5vw,64px)!important;padding-bottom:clamp(36px,4vw,52px)!important}
+.section-head{margin-bottom:clamp(28px,3.4vw,40px)!important}
+
+/* 2. Equal-height cards so rows line up */
+.service-grid,.process-grid,.fit-grid,.plan-grid,.hb-grid,
+.service-grid>*,.process-grid>*,.fit-grid>*,.hb-grid>*,.bl-grid>*{height:100%;box-sizing:border-box}
+.fit-grid{max-width:var(--max,1180px)!important}
+.faq-grid{align-items:start}
+.plan .type{min-height:3.5em}
+
+/* 3. Homepage blog cards: 3 columns (9 posts = 3 x 3, no orphan card) */
+@media(min-width:981px){.hb-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:561px) and (max-width:980px){.hb-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){.hb-grid{grid-template-columns:1fr!important}.hb-grid>*:nth-child(n+7){display:none}}
+
+/* 4. Blog page: 8 more-articles = 4 x 2 on wide screens (no orphan row) */
+@media(min-width:1180px){.bl-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+
+/* 5. "Keep reading" on article pages: same column as the article, equal cards */
+.kr{max-width:760px!important;padding:6px 22px 56px!important}
+.kr-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.kr-g a{height:100%;box-sizing:border-box}
+@media(max-width:700px){.kr-g{grid-template-columns:1fr!important}}
+
+/* 6. Mobile spacing */
+@media(max-width:760px){.showreel .section-head{margin-bottom:24px!important}}
