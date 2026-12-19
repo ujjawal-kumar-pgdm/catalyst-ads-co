@@ -1,0 +1,19 @@
+/* Hero background motion: pure CSS/SVG, no video. Remove this file + the .hero-fx div to undo. */
+.hero-new{position:relative;overflow:hidden;isolation:isolate}
+.hero-new>.wrap{position:relative;z-index:2}
+.hero-fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-fx .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;will-change:transform}
+.hero-fx .o1{width:420px;height:420px;left:-120px;top:8%;background:radial-gradient(circle,#ff9a62,transparent 70%);animation:fxA 16s ease-in-out infinite alternate}
+.hero-fx .o2{width:480px;height:480px;right:-140px;top:-6%;background:radial-gradient(circle,#ffc79e,transparent 70%);animation:fxB 19s ease-in-out infinite alternate}
+.hero-fx .o3{width:340px;height:340px;left:42%;bottom:-160px;background:radial-gradient(circle,#ff6b35,transparent 70%);opacity:.28;animation:fxA 22s ease-in-out infinite alternate-reverse}
+.hero-fx .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(20,24,33,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,24,33,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 72%)}
+.hero-fx svg{position:absolute;left:0;bottom:0;width:100%;height:46%;opacity:.55}
+.hero-fx .ln{fill:none;stroke:#ff6b35;stroke-width:3;stroke-linecap:round;stroke-dasharray:2400;stroke-dashoffset:2400;animation:fxDraw 5.5s .8s cubic-bezier(.4,.1,.2,1) forwards}
+.hero-fx .ar{fill:url(#fxg);opacity:0;animation:fxFade 2s 3.2s ease forwards}
+.hero-fx .dt{fill:#ff6b35;opacity:0;animation:fxFade .6s 5.6s ease forwards}
+@keyframes fxA{to{transform:translate(70px,50px) scale(1.12)}}
+@keyframes fxB{to{transform:translate(-80px,70px) scale(.92)}}
+@keyframes fxDraw{to{stroke-dashoffset:0}}
+@keyframes fxFade{to{opacity:1}}
+@media(max-width:700px){.hero-fx .orb{filter:blur(44px)}.hero-fx .o1{width:260px;height:260px}.hero-fx .o2{width:300px;height:300px}.hero-fx svg{height:34%}}
+@media(prefers-reduced-motion:reduce){.hero-fx .orb{animation:none}.hero-fx .ln{animation:none;stroke-dashoffset:0}.hero-fx .ar,.hero-fx .dt{animation:none;opacity:1}}
