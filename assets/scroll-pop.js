@@ -7,6 +7,7 @@
     [].slice.call(g.children).forEach(function(c,i){c.classList.add('sp');c.style.setProperty('--spd',(Math.min(i,7)*0.09)+'s');items.push(c)});
   });
   document.querySelectorAll('main .section-head>*').forEach(function(h,i){h.classList.add('sp','sp-head');h.style.setProperty('--spd',(i*0.1)+'s');items.push(h)});
+  document.querySelectorAll('article h2,article figure,article blockquote,article .callout,main .faq-item:not(.sp)').forEach(function(h){if(h.closest('.sp'))return;h.classList.add('sp','sp-head');items.push(h)});
   document.querySelectorAll('.story-copy,.st-two>*:first-child').forEach(function(e){e.classList.add('sp','sp-left');items.push(e)});
   document.querySelectorAll('.story-list,.st-two>*:last-child').forEach(function(e){if(!e.classList.contains('sp')){e.classList.add('sp','sp-right');items.push(e)}});
   de.classList.add('pop-on');
