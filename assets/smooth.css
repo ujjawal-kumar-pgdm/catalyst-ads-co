@@ -1,0 +1,5 @@
+/* Scroll smoothness: skip painting far-away sections, keep fixed UI on its own layer. Remove this file to undo. */
+#guides,#faq,#fit{content-visibility:auto;contain-intrinsic-size:auto 760px}
+header.pillnav,.wa-float,a[href*="wa.me"].float{transform:translateZ(0);backface-visibility:hidden}
+.marquee-track,.hero-fx .orb,.hc-card{backface-visibility:hidden}
+@media(max-width:700px){.ind-card:hover,.svc:hover,.hb-card:hover{transform:none}}
