@@ -37,8 +37,7 @@
       if(cd)cd.textContent='Ends in '+p.d+'d '+pad(p.h)+'h '+pad(p.m)+'m '+pad(p.s)+'s';
       if(ck)ck.innerHTML='<div><b>'+pad(p.d)+'</b><span>Days</span></div><div><b>'+pad(p.h)+'</b><span>Hours</span></div><div><b>'+pad(p.m)+'</b><span>Mins</span></div><div><b>'+pad(p.s)+'</b><span>Secs</span></div>'}
     tick();setInterval(function(){if(!document.hidden)tick()},1000);
-    /* 5 snow */
-    if(!rm)snow();
+    /* snow removed on request */
   });
   function snow(){
     var c=document.createElement('canvas');c.id='ny-snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
