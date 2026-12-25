@@ -1,0 +1,58 @@
+/* NEW YEAR 2027 - Santa mascot, loaded by newyear2027.js (temporary) */
+#ny-santa{position:fixed;left:0;bottom:2px;width:92px;z-index:74;pointer-events:none;will-change:transform}
+#ny-santa .hit{pointer-events:auto;display:block;width:92px;height:auto;aspect-ratio:120/176;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ny-santa svg{width:100%;height:100%;overflow:visible;display:block}
+#ny-santa .hit:focus-visible{outline:3px solid #ff6b35;outline-offset:4px;border-radius:16px}
+#ny-santa .bob{transform-origin:60px 170px}
+#ny-santa.walk .bob{animation:snBob .56s ease-in-out infinite}
+#ny-santa.walk .legL{animation:snLegL .56s ease-in-out infinite}
+#ny-santa.walk .legR{animation:snLegR .56s ease-in-out infinite}
+#ny-santa.walk .armL{animation:snArmL .56s ease-in-out infinite}
+#ny-santa.walk .armR{animation:snArmR .56s ease-in-out infinite}
+#ny-santa.idle .bob{animation:snBreath 2.6s ease-in-out infinite}
+#ny-santa .armL{transform-origin:34px 90px}
+#ny-santa .armR{transform-origin:86px 90px}
+#ny-santa.wave .armR{animation:snWave .55s ease-in-out infinite}
+#ny-santa.wave .bob{animation:snBreath 2s ease-in-out infinite}
+#ny-santa.jump .all{animation:snJump .7s cubic-bezier(.3,1.5,.5,1)}
+#ny-santa .pom{transform-origin:92px 34px;animation:snPom 1.1s ease-in-out infinite}
+#ny-santa .eyes{transform-origin:60px 55px;animation:snBlink 4.2s infinite}
+#ny-santa .mouth{transform-origin:60px 74px}
+#ny-santa.talk .mouth{animation:snTalk .28s ease-in-out infinite}
+#ny-santa .shadow{transform-origin:60px 171px}
+#ny-santa.walk .shadow{animation:snShadow .56s ease-in-out infinite}
+@keyframes snBob{0%,100%{transform:translateY(0) rotate(-2.2deg)}25%{transform:translateY(-4px) rotate(0)}50%{transform:translateY(0) rotate(2.2deg)}75%{transform:translateY(-4px) rotate(0)}}
+@keyframes snBreath{50%{transform:translateY(-2px) scale(1.012,.99)}}
+@keyframes snLegL{0%,100%{transform:translateY(0)}25%{transform:translateY(-7px)}50%{transform:translateY(0)}}
+@keyframes snLegR{0%,50%,100%{transform:translateY(0)}75%{transform:translateY(-7px)}}
+@keyframes snArmL{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+@keyframes snArmR{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes snWave{0%,100%{transform:rotate(138deg)}50%{transform:rotate(168deg)}}
+@keyframes snJump{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.9)}55%{transform:translateY(-34px) scale(.95,1.06)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes snPom{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}
+@keyframes snBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes snTalk{50%{transform:scaleY(1.9) scaleX(1.1)}}
+@keyframes snShadow{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.86)}}
+/* speech bubble */
+#ny-bub{position:absolute;bottom:100%;left:50%;transform:translate(-50%,6px) scale(.9);transform-origin:50% 100%;min-width:150px;max-width:230px;background:#fff;color:#141821;border-radius:16px;padding:10px 14px;font:700 .82rem/1.35 'DM Sans',system-ui,sans-serif;text-align:center;box-shadow:0 14px 30px -10px rgba(20,24,33,.4),0 0 0 1px rgba(255,107,53,.25);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .35s cubic-bezier(.3,1.5,.5,1);margin-bottom:6px}
+#ny-bub::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg);box-shadow:3px 3px 4px -2px rgba(20,24,33,.15)}
+#ny-bub.on{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+#ny-bub a{display:inline-block;margin-top:6px;background:linear-gradient(135deg,#ff6b35,#f5a23a);color:#fff;text-decoration:none;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.76rem}
+#ny-bub button{display:block;margin:6px auto 0;background:none;border:0;color:#6b7280;font:600 .68rem 'DM Sans',sans-serif;cursor:pointer;text-decoration:underline}
+/* hearts + sparkles */
+.ny-pop{position:fixed;z-index:76;pointer-events:none;font-size:18px;animation:nyRise 1.2s ease-out forwards}
+@keyframes nyRise{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-90px) scale(1.15)}}
+/* scroll rider */
+#ny-ride{position:fixed;top:-6px;left:0;width:26px;height:26px;z-index:10000;pointer-events:none;transform:translateX(-13px);will-change:transform;animation:snRide 1.1s ease-in-out infinite alternate}
+#ny-ride svg{width:100%;height:100%;display:block}
+@keyframes snRide{from{margin-top:0}to{margin-top:3px}}
+/* hats on buttons */
+.ny-bhat{position:absolute;top:-12px;right:-7px;width:26px;height:23px;transform:rotate(16deg);pointer-events:none;z-index:2;animation:nyHatWig 5s ease-in-out infinite}
+@keyframes nyHatWig{0%,86%,100%{transform:rotate(16deg)}90%{transform:rotate(30deg) translateY(-2px)}94%{transform:rotate(6deg)}}
+/* tap hint glove */
+.ny-tap{position:absolute;right:-10px;bottom:-26px;width:38px;height:38px;pointer-events:none;z-index:3;animation:nyTap 3.4s ease-in-out infinite;transform-origin:8px 4px}
+.ny-ring{position:absolute;inset:-4px;border-radius:inherit;border:2px solid rgba(255,170,100,.9);opacity:0;pointer-events:none;animation:nyRing 3.4s ease-out infinite}
+@keyframes nyTap{0%,55%,100%{transform:translate(10px,10px) rotate(-8deg)}68%{transform:translate(-2px,-2px) rotate(-8deg) scale(.92)}80%{transform:translate(6px,6px) rotate(-8deg)}}
+@keyframes nyRing{0%,64%{opacity:0;transform:scale(1)}70%{opacity:.95}100%{opacity:0;transform:scale(1.28)}}
+@media(max-width:700px){#ny-santa,#ny-santa .hit{width:68px}#ny-bub{font-size:.76rem;max-width:190px}}
+@media(prefers-reduced-motion:reduce){#ny-santa *,.ny-bhat,.ny-tap,.ny-ring,#ny-ride{animation:none!important}.ny-ring{display:none}}

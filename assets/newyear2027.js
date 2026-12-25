@@ -1,6 +1,6 @@
 /* NEW YEAR 2027 CAMPAIGN (temporary)
    To remove everything: delete the line  <!-- NEWYEAR2027 --><script src="/assets/newyear2027.js" defer></script>  from every page
-   (one command: grep -rl NEWYEAR2027 --include=*.html . | xargs sed -i '/NEWYEAR2027/d'), then delete newyear2027.js/.css.
+   (one command: grep -rl NEWYEAR2027 --include=*.html . | xargs sed -i '/NEWYEAR2027/d'), then delete newyear2027*.js/.css.
    It also switches itself off after END below, so nothing stays live by accident. */
 (function(){
   var END=new Date('2027-01-10T23:59:59+05:30'),NY=new Date('2027-01-01T00:00:00+05:30');
@@ -8,6 +8,8 @@
   var WA='https://wa.me/919798948007?text='+encodeURIComponent("Hi Catalyst Ads Co., I'd like to claim the New Year 2027 offer: 50% off on a service.");
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,small=innerWidth<700;
   var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/newyear2027.css';document.head.appendChild(l);
+  var l2=document.createElement('link');l2.rel='stylesheet';l2.href='/assets/newyear2027-santa.css';document.head.appendChild(l2);
+  var js2=document.createElement('script');js2.src='/assets/newyear2027-santa.js';js2.defer=true;window.NY_WA=WA;document.head.appendChild(js2);
   function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
   function pad(n){return n<10?'0'+n:''+n}
   function parts(){var t=NY-Date.now();if(t<=0)return null;return{d:Math.floor(t/864e5),h:Math.floor(t%864e5/36e5),m:Math.floor(t%36e5/6e4),s:Math.floor(t%6e4/1e3)}}
@@ -20,12 +22,6 @@
     /* 2 santa hat on the logo */
     var logo=document.querySelector('header .logo');
     if(logo){logo.style.position='relative';logo.insertAdjacentHTML('beforeend','<svg class="ny-hat" viewBox="0 0 60 52" aria-hidden="true"><path d="M6 40C8 18 22 4 44 6c-6 6-4 14-2 20l8 14z" fill="#e5342f"/><path d="M2 38c10 6 36 8 52 2l2 8C40 54 12 52 0 46z" fill="#fff"/><circle cx="46" cy="7" r="6" fill="#fff"/></svg>')}
-    /* 3 floating offer chip */
-    if(!sessionStorage.getItem('nyChipOff')){
-      var chip=el('<a id="ny-chip" href="'+WA+'" target="_blank" rel="noopener"><span class="em">\uD83C\uDF85</span><span><b>50% OFF</b> any service<small>New Year 2027 \u00B7 tap to claim</small></span><button class="x" aria-label="Hide">\u00D7</button></a>');
-      document.body.appendChild(chip);
-      chip.querySelector('.x').onclick=function(e){e.preventDefault();e.stopPropagation();sessionStorage.setItem('nyChipOff','1');chip.remove()};
-    }
     /* 4 festive section + floaters on the homepage */
     var hero=document.querySelector('section.hero-new');
     if(hero){
