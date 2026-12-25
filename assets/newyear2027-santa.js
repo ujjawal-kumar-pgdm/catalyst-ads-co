@@ -5,22 +5,32 @@
   var WA=window.NY_WA||'#contact',rm=matchMedia('(prefers-reduced-motion: reduce)').matches,small=innerWidth<700;
   var HAT='<svg class="ny-bhat" viewBox="0 0 60 52" aria-hidden="true"><path d="M6 40C8 18 22 4 44 6c-6 6-4 14-2 20l8 14z" fill="#e5342f"/><path d="M2 38c10 6 36 8 52 2l2 8C40 54 12 52 0 46z" fill="#fff"/><circle cx="46" cy="7" r="6" fill="#fff"/></svg>';
   var HEAD='<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="19" fill="#ffd9b8"/><path d="M12 30Q12 52 30 56Q48 52 48 30Q40 42 30 40Q20 42 12 30Z" fill="#fff"/><path d="M17 34Q30 30 43 34Q40 42 30 40Q20 42 17 34Z" fill="#fff"/><circle cx="23" cy="28" r="2" fill="#2b2b33"/><circle cx="37" cy="28" r="2" fill="#2b2b33"/><circle cx="30" cy="32" r="3" fill="#ffb4a0"/><path d="M9 22C10 6 24 1 34 4C44 7 50 15 51 24C42 17 22 17 9 22Z" fill="#e5342f"/><rect x="8" y="19" width="44" height="8" rx="4" fill="#fff"/><circle cx="52" cy="26" r="5" fill="#fff"/></svg>';
-  var SANTA='<svg viewBox="0 0 120 176" aria-hidden="true"><defs><linearGradient id="nyc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f25049"/><stop offset="1" stop-color="#c62828"/></linearGradient><linearGradient id="nyb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6ecf5"/></linearGradient></defs>'
-  +'<ellipse class="shadow" cx="60" cy="171" rx="30" ry="4.5" fill="rgba(20,24,33,.2)"/><g class="all"><g class="bob">'
-  +'<g class="legL"><rect x="44" y="126" width="13" height="28" rx="6" fill="#b71c1c"/><path d="M40 152h20v6q0 6-6 6H46q-6 0-6-6z" fill="#262631"/><rect x="40" y="150" width="20" height="5" rx="2.5" fill="#fff"/></g>'
-  +'<g class="legR"><rect x="63" y="126" width="13" height="28" rx="6" fill="#b71c1c"/><path d="M60 152h20v6q0 6-6 6H66q-6 0-6-6z" fill="#262631"/><rect x="60" y="150" width="20" height="5" rx="2.5" fill="#fff"/></g>'
-  +'<g class="armL"><rect x="20" y="86" width="14" height="34" rx="7" fill="url(#nyc)"/><circle cx="27" cy="122" r="8" fill="#fff"/><circle cx="27" cy="129" r="5.6" fill="#ffd9b8"/></g>'
-  +'<path d="M34 82Q60 74 86 82L93 131Q60 141 27 131Z" fill="url(#nyc)"/><rect x="26" y="124" width="68" height="11" rx="5.5" fill="#fff"/><rect x="56" y="82" width="8" height="42" fill="#fff"/>'
-  +'<rect x="28" y="108" width="64" height="10" rx="3" fill="#1f1f28"/><rect x="51" y="105" width="18" height="16" rx="3.5" fill="#ffc83d"/><rect x="55.5" y="109.5" width="9" height="7" rx="2" fill="#1f1f28"/>'
-  +'<g class="armR"><rect x="86" y="86" width="14" height="34" rx="7" fill="url(#nyc)"/><circle cx="93" cy="122" r="8" fill="#fff"/><circle cx="93" cy="129" r="5.6" fill="#ffd9b8"/></g>'
-  +'<g class="head"><circle cx="60" cy="58" r="25" fill="#ffd9b8"/><circle cx="44" cy="64" r="5.5" fill="#ff8f9a" opacity=".55"/><circle cx="76" cy="64" r="5.5" fill="#ff8f9a" opacity=".55"/>'
-  +'<g class="eyes"><ellipse cx="51" cy="56" rx="2.7" ry="3.6" fill="#262631"/><ellipse cx="69" cy="56" rx="2.7" ry="3.6" fill="#262631"/><circle cx="52" cy="54.6" r="1" fill="#fff"/><circle cx="70" cy="54.6" r="1" fill="#fff"/></g>'
-  +'<path d="M44 49q7-4 13-1M63 48q6-3 13 1" stroke="#fff" stroke-width="4.2" stroke-linecap="round" fill="none"/>'
-  +'<path d="M33 62Q30 96 60 106Q90 96 87 62Q76 80 60 78Q44 80 33 62Z" fill="url(#nyb)"/>'
-  +'<ellipse class="mouth" cx="60" cy="76" rx="4.2" ry="2.4" fill="#b53a45"/>'
-  +'<path d="M60 64Q48 60 39 67Q40 77 52 73Q58 71 60 67Q62 71 68 73Q80 77 81 67Q72 60 60 64Z" fill="#fff"/><circle cx="60" cy="63" r="4.8" fill="#ffb09c"/>'
-  +'<path d="M33 40C32 14 52 2 68 8C84 13 92 26 94 44C80 34 62 34 33 40Z" fill="url(#nyc)"/><rect x="31" y="36" width="64" height="13" rx="6.5" fill="#fff"/>'
-  +'<g class="pom"><circle cx="95" cy="46" r="8" fill="#fff"/></g></g></g></g></svg>';
+  var SANTA='<svg viewBox="0 0 140 192" aria-hidden="true"><defs>'
+  +'<radialGradient id="nyc" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#ff5a4d"/><stop offset=".55" stop-color="#e02a22"/><stop offset="1" stop-color="#a80f10"/></radialGradient>'
+  +'<radialGradient id="nys" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#ffe3c6"/><stop offset=".6" stop-color="#f7c59b"/><stop offset="1" stop-color="#e9a77c"/></radialGradient>'
+  +'<radialGradient id="nyb" cx=".4" cy=".25" r=".95"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f1f3f8"/><stop offset="1" stop-color="#d9dfeb"/></radialGradient>'
+  +'<linearGradient id="nyg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d595"/><stop offset="1" stop-color="#d79f4a"/></linearGradient>'
+  +'<radialGradient id="nyk" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#4a4a58"/><stop offset="1" stop-color="#17171d"/></radialGradient></defs>'
+  +'<ellipse class="shadow" cx="70" cy="184" rx="36" ry="5" fill="rgba(20,24,33,.22)"/><g class="all"><g class="bob">'
+  +'<g class="legL"><rect x="49" y="140" width="18" height="24" rx="9" fill="#a80f10"/><path d="M45 158h26v9q0 9-9 9H54q-9 0-9-9z" fill="url(#nyk)"/><rect x="46" y="153" width="24" height="9" rx="4.5" fill="url(#nyb)"/><ellipse cx="55" cy="168" rx="4" ry="1.6" fill="#fff" opacity=".28"/></g>'
+  +'<g class="legR"><rect x="73" y="140" width="18" height="24" rx="9" fill="#a80f10"/><path d="M69 158h26v9q0 9-9 9H78q-9 0-9-9z" fill="url(#nyk)"/><rect x="70" y="153" width="24" height="9" rx="4.5" fill="url(#nyb)"/><ellipse cx="79" cy="168" rx="4" ry="1.6" fill="#fff" opacity=".28"/></g>'
+  +'<path d="M37 102Q70 88 103 102L112 150Q70 166 28 150Z" fill="url(#nyc)"/><ellipse cx="50" cy="112" rx="10" ry="5" fill="#fff" opacity=".18" transform="rotate(-24 50 112)"/>'
+  +'<rect x="27" y="143" width="86" height="15" rx="7.5" fill="url(#nyb)"/><rect x="64" y="102" width="12" height="42" fill="url(#nyb)"/>'
+  +'<rect x="31" y="122" width="78" height="11" rx="4" fill="#22222b"/><rect x="59" y="118" width="22" height="19" rx="4.5" fill="#f6c445"/><rect x="64.5" y="123.5" width="11" height="8" rx="2.5" fill="#22222b"/>'
+  +'<g class="gift" transform="translate(0 8)"><rect x="47" y="108" width="46" height="42" rx="5" fill="url(#nyg)"/><rect x="47" y="108" width="46" height="9" rx="4" fill="#fff" opacity=".22"/><rect x="64" y="108" width="12" height="42" fill="#e0301f"/><rect x="47" y="125" width="46" height="10" fill="#e0301f"/><rect x="64" y="108" width="3.5" height="42" fill="#fff" opacity=".2"/>'
+  +'<ellipse cx="60" cy="104" rx="10" ry="6.5" fill="#e0301f" transform="rotate(-28 60 104)"/><ellipse cx="80" cy="104" rx="10" ry="6.5" fill="#e0301f" transform="rotate(28 80 104)"/><ellipse cx="60" cy="103" rx="4.5" ry="2" fill="#fff" opacity=".3" transform="rotate(-28 60 103)"/><circle cx="70" cy="107" r="5.2" fill="#c3221a"/><circle cx="68.5" cy="105.5" r="1.6" fill="#fff" opacity=".45"/></g>'
+  +'<g class="armL"><path d="M40 104L50 135" stroke="url(#nyc)" stroke-width="16" stroke-linecap="round"/><circle cx="50.5" cy="138" r="8.6" fill="url(#nyb)"/><circle cx="52" cy="134" r="8" fill="url(#nyk)"/><ellipse cx="49.5" cy="131" rx="3" ry="1.6" fill="#fff" opacity=".35"/></g>'
+  +'<g class="armR"><path d="M100 104L90 135" stroke="url(#nyc)" stroke-width="16" stroke-linecap="round"/><circle cx="89.5" cy="138" r="8.6" fill="url(#nyb)"/><circle cx="88" cy="134" r="8" fill="url(#nyk)"/><ellipse cx="90.5" cy="131" rx="3" ry="1.6" fill="#fff" opacity=".35"/></g>'
+  +'<g class="head"><circle cx="70" cy="64" r="33" fill="url(#nys)"/><circle cx="49" cy="74" r="7.5" fill="#f2907c" opacity=".6"/><circle cx="91" cy="74" r="7.5" fill="#f2907c" opacity=".6"/>'
+  +'<path d="M36 66Q29 94 48 104Q70 113 92 104Q111 94 104 66Q96 80 70 80Q44 80 36 66Z" fill="url(#nyb)"/><circle cx="41" cy="88" r="9" fill="url(#nyb)"/><circle cx="53" cy="99" r="9.5" fill="url(#nyb)"/><circle cx="70" cy="103" r="10.5" fill="url(#nyb)"/><circle cx="87" cy="99" r="9.5" fill="url(#nyb)"/><circle cx="99" cy="88" r="9" fill="url(#nyb)"/>'
+  +'<g class="mouthg"><path class="mouth" d="M62 87Q70 98 78 87Q70 90 62 87Z" fill="#a5323b"/><ellipse cx="70" cy="92" rx="3.6" ry="2" fill="#ef8a93"/></g>'
+  +'<ellipse cx="57" cy="83" rx="14" ry="8.5" fill="url(#nyb)" transform="rotate(16 57 83)"/><ellipse cx="83" cy="83" rx="14" ry="8.5" fill="url(#nyb)" transform="rotate(-16 83 83)"/>'
+  +'<circle cx="70" cy="74" r="8" fill="#f2a07f"/><ellipse cx="67.5" cy="70.5" rx="3" ry="2" fill="#fff" opacity=".5"/>'
+  +'<g class="eyes"><ellipse cx="57" cy="63" rx="4.2" ry="5.4" fill="#15151b"/><ellipse cx="83" cy="63" rx="4.2" ry="5.4" fill="#15151b"/><circle cx="58.6" cy="60.6" r="1.8" fill="#fff"/><circle cx="84.6" cy="60.6" r="1.8" fill="#fff"/><circle cx="55.8" cy="65.6" r=".8" fill="#fff"/><circle cx="81.8" cy="65.6" r=".8" fill="#fff"/></g>'
+  +'<ellipse cx="56" cy="53" rx="7.5" ry="3.4" fill="#fff" transform="rotate(-10 56 53)"/><ellipse cx="84" cy="53" rx="7.5" ry="3.4" fill="#fff" transform="rotate(10 84 53)"/>'
+  +'<g transform="translate(0 -10)"><path d="M38 52C35 18 58 4 80 8C99 12 109 26 117 45C102 40 72 38 38 52Z" fill="url(#nyc)"/><ellipse cx="62" cy="19" rx="14" ry="5.5" fill="#fff" opacity=".24" transform="rotate(-24 62 19)"/>'
+  +'<rect x="33" y="44" width="76" height="17" rx="8.5" fill="url(#nyb)"/><ellipse cx="55" cy="48.5" rx="12" ry="2.6" fill="#fff" opacity=".7"/>'
+  +'<g class="pom"><circle cx="118" cy="48" r="10" fill="url(#nyb)"/><ellipse cx="115" cy="44.5" rx="3.6" ry="2.2" fill="#fff"/></g></g></g></g></g></svg>';
   function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f)}
   ready(function(){
     hats();ride();
